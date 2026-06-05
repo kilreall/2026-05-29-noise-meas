@@ -17,7 +17,7 @@ def noisef(normc):
     return noise
 
 def B_func(B):
-    normc = (sum1 - B) / (sum2 - B)
+    normc = (sum1 - B) / (sum2 - B) * (sum2[Poi]-B)
     return noisef(normc)
 
 B_funcv = np.vectorize(B_func)
@@ -25,7 +25,7 @@ B_funcv = np.vectorize(B_func)
 # --------------------
 # data initializing
 # --------------------
-filename = r"interference at T=10 ms vs delay\data_50_ms.csv"
+filename = r"interference vs T\data_T_10_ms.csv"
 data = np.loadtxt(filename, delimiter=',', skiprows=1, unpack=True)#[:,:1000]
 
 scan = data[3]
@@ -40,7 +40,7 @@ print("B1 max =", np.min(sum1))
 Bm = 0
 Bb = np.min(sum1)
 B_m = np.linspace(Bm, Bb, 100)
-
+Poi = 0
 
 
 # --------------------
