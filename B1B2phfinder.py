@@ -24,7 +24,7 @@ def B_func(B1, B2):
     if np.any(np.abs(denom) < 1e-8):
         return np.inf
 
-    normc = (sum1 - B1) / denom
+    normc = (sum1 - B1) / denom * (sum2[Poi]-B2)
 
     if not np.all(np.isfinite(normc)):
         return np.inf
@@ -37,7 +37,7 @@ def objective(x):
 
 # data initializing
 
-filename = r"interference at T=10 ms vs delay\data_50_ms.csv"
+filename = r"interference vs T\data_T_10_ms.csv"
 data = np.loadtxt(filename, delimiter=',', skiprows=1, unpack=True)
 
 scan = data[3]
@@ -45,6 +45,7 @@ sum1 = data[0]
 sum2 = data[1]
 normd = data[2]
 
+Poi = 0
 Bm = 0
 Bb = np.min(sum1)
 

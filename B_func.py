@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 
 
 # data initializing
-filename = r"interference vs T\data_T_10_ms.csv"
+filename = r"interference at T=10 ms vs delay\data_20_ms.csv"
 data = np.loadtxt(filename, delimiter=',', skiprows=1, unpack=True)#[:, 202*2:202*3]
 scan = data[3]
 sum1 = data[0]

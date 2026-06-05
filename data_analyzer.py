@@ -16,10 +16,11 @@ sum2 = data[1]
 normd = data[2]
 
 # adjusting
-B0 = 2180
-B1 = B0
-B2 = B0
-normc = (sum1-B1)/(sum2-B2)
+B0 = 2185
+B1 = 2620
+B2 = 3544
+Poi = 0
+normc = (sum1-B1)/(sum2-B2) * (sum2[Poi]-B2)
 print("normc =", normc)
 
 # fit
@@ -30,11 +31,11 @@ A, B, ph0 = popt
 ds = np.sqrt(pcov[2,2])
 
 # noise
-cam_noise = 15 # в единицах камеры
+cam_noise = 9.9 # в единицах камеры
 cnoise = cam_noise*np.sqrt(normc**2+1)/(sum2-B2)
 cnoise = np.sum(cnoise**2)/len(normc)
 cnoise = np.sqrt(cnoise)
-print("cam norm noise =", cnoise)
+print("cam norm noise =", cnoise) # only norm
 
 noise = (y - fitf(scan, A, B, ph0))**2
 noise = np.sum(noise)/(len(y)-3) # 3 - степени свободы фита
